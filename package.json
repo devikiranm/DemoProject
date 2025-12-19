@@ -1,0 +1,40 @@
+{
+  "name": "testproject",
+  "version": "1.0.0",
+  "description": "Sample website with search functionality and BDD tests using CodeceptJS + Playwright + Cucumber-style features",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test:e2e": "codeceptjs run --steps",
+    "test:e2e:headless": "HEADLESS=true codeceptjs run --steps",
+    "test:api": "jest tests/api",
+    "test:pact:consumer": "jest tests/contract/pact/consumer",
+    "test:pact:provider": "jest tests/contract/pact/provider",
+    "allure:report": "allure generate output/allure-results --clean -o output/allure-report",
+    "allure:open": "allure open output/allure-report",
+    "test:e2e:headless:allure": "npm run test:e2e:headless && npm run allure:report"
+  },
+  "keywords": [
+    "codeceptjs",
+    "playwright",
+    "cucumber",
+    "bdd",
+    "search"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "@codeceptjs/allure-legacy": "^1.0.0",
+    "@pact-foundation/pact": "^13.0.0",
+    "@pact-foundation/pact-node": "^10.18.0",
+    "allure-commandline": "^2.29.0",
+    "axios": "^1.7.9",
+    "codeceptjs": "^3.6.8",
+    "jest": "^29.7.0",
+    "playwright": "^1.48.0",
+    "supertest": "^7.1.1"
+  }
+}

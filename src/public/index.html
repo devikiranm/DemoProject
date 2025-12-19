@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TestProject Search Demo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Demo App</h1>
+
+    <!-- Login section -->
+    <section id="loginSection" class="card">
+      <h2>Login</h2>
+      <p class="muted">Use this mock login to unlock the navigation tabs.</p>
+
+      <div class="field-group">
+        <label for="username" class="label">Username</label>
+        <input id="username" type="text" placeholder="Enter username" />
+      </div>
+
+      <div class="field-group">
+        <label for="password" class="label">Password</label>
+        <input id="password" type="password" placeholder="Enter password" />
+      </div>
+
+      <button id="loginButton" type="button">Login</button>
+      <p id="loginMessage" class="status"></p>
+    </section>
+
+    <!-- Tabs navigation -->
+    <section id="appSection" class="card hidden">
+      <h2>Application</h2>
+
+      <div class="tabs">
+        <button class="tab-button active" data-tab="home">Home</button>
+        <button class="tab-button" data-tab="reports">Reports</button>
+        <button class="tab-button" data-tab="settings">Settings</button>
+      </div>
+
+      <div class="tab-panels">
+        <section id="tab-home" class="tab-content active">
+          <h3>Search Demo</h3>
+          <p>Type to filter the list of items below. This page is used by BDD tests.</p>
+
+          <label for="searchInput" class="label">Search</label>
+          <input id="searchInput" type="text" placeholder="Search items..." />
+
+          <ul id="resultsList" class="results">
+            <li data-item="Apple">Apple</li>
+            <li data-item="Banana">Banana</li>
+            <li data-item="Cherry">Cherry</li>
+            <li data-item="Date">Date</li>
+            <li data-item="Elderberry">Elderberry</li>
+          </ul>
+
+          <p id="noResults" class="hidden">No results found.</p>
+        </section>
+
+        <section id="tab-reports" class="tab-content">
+          <h3>Reports</h3>
+          <p id="reportsContent">Reports content goes here for navigation tests.</p>
+        </section>
+
+        <section id="tab-settings" class="tab-content">
+          <h3>Settings</h3>
+          <p id="settingsContent">Settings content goes here for navigation tests.</p>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
