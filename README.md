@@ -64,7 +64,26 @@ DemoProject/
   codecept.conf.js
   .gitignore
 
+  src/
+    server.js
+    public/
+      index.html
+      app.js
+      styles.css
   tests/
+    e2e/
+      features/
+        search.feature
+        step_definitions/
+          search_steps.js
+      pages/
+        searchPage.js
+    contract/
+      pact/
+        consumer/
+          items.pact.test.js
+        provider/
+          items.provider.pact.test.js
     api-java/
       pom.xml
       src/
@@ -74,29 +93,6 @@ DemoProject/
               example/
                 api/
                   ItemsApiTest.java
-
-  src/
-    server.js
-    public/
-      index.html
-      app.js
-      styles.css
-
-  tests/
-    e2e/
-      features/
-        search.feature
-        step_definitions/
-          search_steps.js
-      pages/
-        searchPage.js
-
-    contract/
-      pact/
-        consumer/
-          items.pact.test.js
-        provider/
-          items.provider.pact.test.js
 
   pacts/
     search-ui-items-api.json
