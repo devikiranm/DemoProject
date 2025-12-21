@@ -29,7 +29,7 @@ High-level layout:
 - `tests/e2e/pages/searchPage.js`  
   Page Object Model for the search UI used by the step definitions.
 
-- `java-api-tests/`  
+- `tests/api-java/`  
   Maven-based Java API tests using JUnit 5, RestAssured, Hamcrest, and Jackson.
 
 - `tests/contract/pact/`  
@@ -64,15 +64,16 @@ DemoProject/
   codecept.conf.js
   .gitignore
 
-  java-api-tests/
-    pom.xml
-    src/
-      test/
-        java/
-          com/
-            example/
-              api/
-                ItemsApiTest.java
+  tests/
+    api-java/
+      pom.xml
+      src/
+        test/
+          java/
+            com/
+              example/
+                api/
+                  ItemsApiTest.java
 
   src/
     server.js
@@ -294,9 +295,9 @@ These scenarios are bound to step definitions in `tests/e2e/step_definitions/sea
 
 ## API tests with Java, JUnit 5, and RestAssured
 
-API tests for the `/api/items` endpoint are implemented in a separate Maven module:
+API tests for the `/api/items` endpoint are implemented in a separate Maven module under `tests/`:
 
-- Directory: `java-api-tests/`
+- Directory: `tests/api-java/`
 - Tech stack: **JUnit 5**, **RestAssured**, **Hamcrest**, **Jackson**
 
 ### Running API tests
@@ -307,7 +308,7 @@ API tests for the `/api/items` endpoint are implemented in a separate Maven modu
    npm start
    ```
 
-2. In another terminal, from the `java-api-tests` directory, run:
+2. In another terminal, from the `tests/api-java` directory, run:
 
    ```bash
    mvn test
