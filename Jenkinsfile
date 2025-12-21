@@ -41,9 +41,11 @@ pipeline {
             }
         }
 
-        stage('Run API tests (Jest)') {
+        stage('Run API tests (Java / RestAssured)') {
             steps {
-                sh 'npm run test:api'
+                dir('java-api-tests') {
+                    sh 'mvn -B test'
+                }
             }
         }
 

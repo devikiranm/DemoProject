@@ -2,6 +2,8 @@
 
 Sample Node.js project showcasing a simple search web page and BDD-style end-to-end tests using **CodeceptJS** with the **Playwright** helper and **Gherkin/Cucumber-style** feature files.
 
+GitHub repository: https://github.com/devikiranm/DemoProject
+
 ## Project structure
 
 High-level layout:
@@ -27,8 +29,8 @@ High-level layout:
 - `tests/e2e/pages/searchPage.js`  
   Page Object Model for the search UI used by the step definitions.
 
-- `tests/api/`  
-  Jest + supertest API tests (e.g., `tests/api/items.test.js`).
+- `java-api-tests/`  
+  Maven-based Java API tests using JUnit 5, RestAssured, Hamcrest, and Jackson.
 
 - `tests/contract/pact/`  
   Pact consumer and provider contract tests (e.g., `tests/contract/pact/consumer/items.pact.test.js`).
@@ -62,6 +64,16 @@ DemoProject/
   codecept.conf.js
   .gitignore
 
+  java-api-tests/
+    pom.xml
+    src/
+      test/
+        java/
+          com/
+            example/
+              api/
+                ItemsApiTest.java
+
   src/
     server.js
     public/
@@ -78,9 +90,6 @@ DemoProject/
       pages/
         searchPage.js
 
-    api/
-      items.test.js
-
     contract/
       pact/
         consumer/
@@ -96,6 +105,8 @@ DemoProject/
 
 - Node.js (LTS version recommended)
 - npm (comes with Node.js)
+- Java 17+ (for the Java API tests)
+- Maven 3.8+ (for running the `java-api-tests` module)
 
 ## Installation
 
@@ -281,6 +292,29 @@ Defined in `tests/e2e/features/search.feature`:
 
 These scenarios are bound to step definitions in `tests/e2e/step_definitions/search_steps.js`.
 
+## API tests with Java, JUnit 5, and RestAssured
+
+API tests for the `/api/items` endpoint are implemented in a separate Maven module:
+
+- Directory: `java-api-tests/`
+- Tech stack: **JUnit 5**, **RestAssured**, **Hamcrest**, **Jackson**
+
+### Running API tests
+
+1. Start the Node.js app in one terminal from `TestProject`:
+
+   ```bash
+   npm start
+   ```
+
+2. In another terminal, from the `java-api-tests` directory, run:
+
+   ```bash
+   mvn test
+   ```
+
+The tests call `http://localhost:3000/api/items`, verifying the same behavior originally covered by the Jest + supertest tests.
+
 ## Useful npm scripts
 
 From `package.json`:
@@ -294,9 +328,6 @@ From `package.json`:
 - `npm run test:e2e:headless`  
   Runs the same tests in headless mode.
 
-- `npm run test:api`  
-  Runs Jest-based API tests against the Express app (no browser).
-
 - `npm run test:pact:consumer`  
   Runs Pact **consumer** tests and produces a pact file under `pacts/`.
 
@@ -309,8 +340,8 @@ This project includes a sample `Jenkinsfile` for running the end-to-end tests in
 
 - **Checkout**: pulls the repository source.
 - **Set up Node.js**: assumes Node.js and npm are already available on the Jenkins agent (or configured via the NodeJS plugin).
-- **Install dependencies**: runs `npm ci` (or falls back to `npm install`).
-- **Run API tests (Jest)**: runs `npm run test:api`.
+  - **Install dependencies**: runs `npm ci` (or falls back to `npm install`).
+  - **Run API tests (Java / RestAssured)**: runs `mvn -B test` inside the `java-api-tests` directory.
 - **Run Pact tests**: runs `npm run test:pact:consumer` followed by `npm run test:pact:provider`.
 - **Build Docker image**: runs `docker build -t testproject:${BUILD_NUMBER} .` to build a Docker image on the agent.
 - **Run e2e tests (headless)**:
@@ -321,7 +352,7 @@ This project includes a sample `Jenkinsfile` for running the end-to-end tests in
 
 ### Using the Jenkinsfile
 
-1. Create a **Pipeline** or **Multibranch Pipeline** job in Jenkins pointing to this Git repository.
+1. Create a **Pipeline** or **Multibranch Pipeline** job in Jenkins pointing to this Git repository: `https://github.com/devikiranm/DemoProject`.
 2. Ensure a suitable Node.js version is available on your Jenkins agents (or configure the **NodeJS** plugin and update the `Set up Node.js` stage accordingly).
 3. Trigger a build; Jenkins will automatically execute the stages defined in `Jenkinsfile`.
 
